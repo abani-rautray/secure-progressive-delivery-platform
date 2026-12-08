@@ -5,7 +5,7 @@
 # ==========================================
 
 output "namespace" {
-value = kubernetes_namespace.logging.metadata[0].name
+  value = kubernetes_namespace.logging.metadata[0].name
 }
 
 # ==========================================
@@ -15,7 +15,7 @@ value = kubernetes_namespace.logging.metadata[0].name
 # ==========================================
 
 output "loki_release_name" {
-value = helm_release.loki.name
+  value = helm_release.loki.name
 }
 
 # ==========================================
@@ -25,5 +25,5 @@ value = helm_release.loki.name
 # ==========================================
 
 output "fluentbit_release_name" {
-value = helm_release.fluent_bit.name
+  value = helm_release.fluent_bit.name
 }

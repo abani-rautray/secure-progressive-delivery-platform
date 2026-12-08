@@ -5,11 +5,11 @@
 # ==========================================
 
 module "sqs" {
-source = "../sqs"
+  source = "../sqs"
 
-cluster_name = var.cluster_name
+  cluster_name = var.cluster_name
 
-common_tags = var.common_tags
+  common_tags = var.common_tags
 }
 
 # ==========================================
@@ -19,14 +19,14 @@ common_tags = var.common_tags
 # ==========================================
 
 module "eventbridge" {
-source = "../eventbridge"
+  source = "../eventbridge"
 
-cluster_name = var.cluster_name
+  cluster_name = var.cluster_name
 
-sqs_queue_arn = module.sqs.queue_arn
-sqs_queue_url = module.sqs.queue_url
+  sqs_queue_arn = module.sqs.queue_arn
+  sqs_queue_url = module.sqs.queue_url
 
-common_tags = var.common_tags
+  common_tags = var.common_tags
 }
 
 # ==========================================
@@ -36,9 +36,9 @@ common_tags = var.common_tags
 # ==========================================
 
 resource "kubernetes_namespace" "karpenter" {
-metadata {
-name = "karpenter"
-}
+  metadata {
+    name = "karpenter"
+  }
 }
 
 # ==========================================
@@ -48,17 +48,15 @@ name = "karpenter"
 # ==========================================
 
 resource "kubernetes_service_account" "karpenter" {
-metadata {
-name      = "karpenter"
-namespace = kubernetes_namespace.karpenter.metadata[0].name
+  metadata {
+    name      = "karpenter"
+    namespace = kubernetes_namespace.karpenter.metadata[0].name
 
-```
-annotations = {
-  "eks.amazonaws.com/role-arn" = var.karpenter_irsa_role_arn
-}
-```
+    annotations = {
+      "eks.amazonaws.com/role-arn" = var.karpenter_irsa_role_arn
+    }
 
-}
+  }
 }
 
 # ==========================================
@@ -68,48 +66,46 @@ annotations = {
 # ==========================================
 
 resource "helm_release" "karpenter" {
-name = "karpenter"
+  name = "karpenter"
 
-repository = "oci://public.ecr.aws/karpenter"
-chart      = "karpenter"
+  repository = "oci://public.ecr.aws/karpenter"
+  chart      = "karpenter"
 
-namespace = kubernetes_namespace.karpenter.metadata[0].name
+  namespace = kubernetes_namespace.karpenter.metadata[0].name
 
-create_namespace = false
+  create_namespace = false
 
-values = [
-yamlencode({
-settings = {
-clusterName       = var.cluster_name
-interruptionQueue = module.sqs.queue_name
-}
-
-```
-  serviceAccount = {
-    create = false
-    name   = kubernetes_service_account.karpenter.metadata[0].name
-  }
-
-  controller = {
-    resources = {
-      requests = {
-        cpu    = "500m"
-        memory = "512Mi"
+  values = [
+    yamlencode({
+      settings = {
+        clusterName       = var.cluster_name
+        interruptionQueue = module.sqs.queue_name
       }
 
-      limits = {
-        cpu    = "1"
-        memory = "1Gi"
+      serviceAccount = {
+        create = false
+        name   = kubernetes_service_account.karpenter.metadata[0].name
       }
-    }
-  }
-})
-```
 
-]
+      controller = {
+        resources = {
+          requests = {
+            cpu    = "500m"
+            memory = "512Mi"
+          }
 
-depends_on = [
-kubernetes_service_account.karpenter,
-module.eventbridge
-]
+          limits = {
+            cpu    = "1"
+            memory = "1Gi"
+          }
+        }
+      }
+    })
+
+  ]
+
+  depends_on = [
+    kubernetes_service_account.karpenter,
+    module.eventbridge
+  ]
 }

@@ -5,13 +5,13 @@
 # ==========================================
 
 variable "project_name" {
-description = "Project name"
-type        = string
+  description = "Project name"
+  type        = string
 }
 
 variable "environment" {
-description = "Deployment environment"
-type        = string
+  description = "Deployment environment"
+  type        = string
 }
 
 # ==========================================
@@ -21,26 +21,26 @@ type        = string
 # ==========================================
 
 variable "vpc_cidr" {
-description = "VPC CIDR block"
-type        = string
+  description = "VPC CIDR block"
+  type        = string
 }
 
 variable "availability_zones" {
-description = "Availability zones"
+  description = "Availability zones"
 
-type = list(string)
+  type = list(string)
 }
 
 variable "public_subnet_cidrs" {
-description = "Public subnet CIDRs"
+  description = "Public subnet CIDRs"
 
-type = list(string)
+  type = list(string)
 }
 
 variable "private_subnet_cidrs" {
-description = "Private subnet CIDRs"
+  description = "Private subnet CIDRs"
 
-type = list(string)
+  type = list(string)
 }
 
 # ==========================================
@@ -50,8 +50,8 @@ type = list(string)
 # ==========================================
 
 variable "cluster_name" {
-description = "EKS cluster name"
-type        = string
+  description = "EKS cluster name"
+  type        = string
 }
 
 # ==========================================
@@ -61,9 +61,9 @@ type        = string
 # ==========================================
 
 variable "common_tags" {
-description = "Common tags"
+  description = "Common tags"
 
-type = map(string)
+  type = map(string)
 
-default = {}
+  default = {}
 }

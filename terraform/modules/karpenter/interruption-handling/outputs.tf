@@ -5,11 +5,11 @@
 # ==========================================
 
 output "queue_name" {
-value = module.sqs.queue_name
+  value = module.sqs.queue_name
 }
 
 output "queue_arn" {
-value = module.sqs.queue_arn
+  value = module.sqs.queue_arn
 }
 
 # ==========================================
@@ -19,5 +19,5 @@ value = module.sqs.queue_arn
 # ==========================================
 
 output "helm_release_name" {
-value = helm_release.karpenter.name
+  value = helm_release.karpenter.name
 }

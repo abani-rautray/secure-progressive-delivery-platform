@@ -5,11 +5,11 @@
 # ==========================================
 
 variable "project_name" {
-type = string
+  type = string
 }
 
 variable "environment" {
-type = string
+  type = string
 }
 
 # ==========================================
@@ -19,9 +19,9 @@ type = string
 # ==========================================
 
 variable "github_repository" {
-description = "GitHub repository in owner/repo format"
+  description = "GitHub repository in owner/repo format"
 
-type = string
+  type = string
 }
 
 # ==========================================
@@ -31,7 +31,7 @@ type = string
 # ==========================================
 
 variable "common_tags" {
-type = map(string)
+  type = map(string)
 
-default = {}
+  default = {}
 }

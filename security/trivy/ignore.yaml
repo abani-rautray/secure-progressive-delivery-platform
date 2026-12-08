@@ -1,3 +1,2 @@
-ignore:
-
-* CVE-2024-12345
+# Trivy reads .trivyignore. This file records ignore IDs that are not active.
+vulnerabilities: []

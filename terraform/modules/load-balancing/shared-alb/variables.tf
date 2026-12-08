@@ -5,11 +5,11 @@
 # ==========================================
 
 variable "project_name" {
-type = string
+  type = string
 }
 
 variable "environment" {
-type = string
+  type = string
 }
 
 # ==========================================
@@ -19,11 +19,11 @@ type = string
 # ==========================================
 
 variable "public_subnet_ids" {
-type = list(string)
+  type = list(string)
 }
 
 variable "alb_security_group_id" {
-type = string
+  type = string
 }
 
 # ==========================================
@@ -33,8 +33,8 @@ type = string
 # ==========================================
 
 variable "certificate_arn" {
-type    = string
-default = ""
+  type    = string
+  default = ""
 }
 
 # ==========================================
@@ -44,7 +44,7 @@ default = ""
 # ==========================================
 
 variable "common_tags" {
-type = map(string)
+  type = map(string)
 
-default = {}
+  default = {}
 }

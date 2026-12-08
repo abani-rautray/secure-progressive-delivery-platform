@@ -5,7 +5,7 @@
 # ==========================================
 
 variable "cluster_name" {
-type = string
+  type = string
 }
 
 # ==========================================
@@ -15,11 +15,11 @@ type = string
 # ==========================================
 
 variable "aws_region" {
-type = string
+  type = string
 }
 
 variable "vpc_id" {
-type = string
+  type = string
 }
 
 # ==========================================
@@ -29,7 +29,7 @@ type = string
 # ==========================================
 
 variable "albc_irsa_role_arn" {
-type = string
+  type = string
 }
 
 # ==========================================
@@ -39,7 +39,7 @@ type = string
 # ==========================================
 
 variable "common_tags" {
-type = map(string)
+  type = map(string)
 
-default = {}
+  default = {}
 }

@@ -1,12 +1,13 @@
 from flask import Blueprint
 
 backend_routes = Blueprint(
-"backend",
-**name**
+    "backend",
+    __name__,
 )
+
 
 @backend_routes.route("/api")
 def api():
-return {
-"message": "Backend API Running"
-}, 200
+    return {
+        "message": "Backend API Running"
+    }, 200

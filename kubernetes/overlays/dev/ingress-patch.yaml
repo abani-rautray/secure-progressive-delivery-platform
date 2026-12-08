@@ -1,12 +1,27 @@
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-name: shared-alb-ingress
-
+  name: shared-alb-ingress
+  namespace: production
 spec:
-rules:
-- host: dev-frontend.example.com
-
-```
-- host: dev-api.example.com
-```
+  rules:
+    - host: dev-frontend.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: frontend-stable-service
+                port:
+                  number: 80
+    - host: dev-api.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: backend-stable-service
+                port:
+                  number: 80

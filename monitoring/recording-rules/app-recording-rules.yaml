@@ -1,15 +1,15 @@
-groups:
-
-* name: app-recording-rules
-
-  rules:
-
-  * record: app:request_rate_5m
-
-    expr: |
-    sum(rate(http_requests_total[5m]))
-
-  * record: app:error_rate_5m
-
-    expr: |
-    sum(rate(http_requests_total{status=~"5.."}[5m]))
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: app-recording-rules
+  namespace: monitoring
+spec:
+  groups:
+    - name: app-recording-rules
+      rules:
+        - record: app:request_rate_5m
+          expr: |
+            sum(rate(http_requests_total[5m]))
+        - record: app:error_rate_5m
+          expr: |
+            sum(rate(http_requests_total{status=~"5.."}[5m]))

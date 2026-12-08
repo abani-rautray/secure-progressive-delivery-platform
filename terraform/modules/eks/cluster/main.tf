@@ -5,33 +5,31 @@
 # ==========================================
 
 resource "aws_iam_role" "eks_cluster_role" {
-name = "${var.cluster_name}-cluster-role"
+  name = "${var.cluster_name}-cluster-role"
 
-assume_role_policy = jsonencode({
-Version = "2012-10-17"
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
 
-```
-Statement = [
-  {
-    Effect = "Allow"
+    Statement = [
+      {
+        Effect = "Allow"
 
-    Principal = {
-      Service = "eks.amazonaws.com"
+        Principal = {
+          Service = "eks.amazonaws.com"
+        }
+
+        Action = "sts:AssumeRole"
+      }
+    ]
+
+  })
+
+  tags = merge(
+    var.common_tags,
+    {
+      Name = "${var.cluster_name}-cluster-role"
     }
-
-    Action = "sts:AssumeRole"
-  }
-]
-```
-
-})
-
-tags = merge(
-var.common_tags,
-{
-Name = "${var.cluster_name}-cluster-role"
-}
-)
+  )
 }
 
 # ==========================================
@@ -41,13 +39,13 @@ Name = "${var.cluster_name}-cluster-role"
 # ==========================================
 
 resource "aws_iam_role_policy_attachment" "eks_cluster_policy" {
-role       = aws_iam_role.eks_cluster_role.name
-policy_arn = "arn:aws:iam::aws:policy/AmazonEKSClusterPolicy"
+  role       = aws_iam_role.eks_cluster_role.name
+  policy_arn = "arn:aws:iam::aws:policy/AmazonEKSClusterPolicy"
 }
 
 resource "aws_iam_role_policy_attachment" "eks_vpc_resource_controller" {
-role       = aws_iam_role.eks_cluster_role.name
-policy_arn = "arn:aws:iam::aws:policy/AmazonEKSVPCResourceController"
+  role       = aws_iam_role.eks_cluster_role.name
+  policy_arn = "arn:aws:iam::aws:policy/AmazonEKSVPCResourceController"
 }
 
 # ==========================================
@@ -57,17 +55,17 @@ policy_arn = "arn:aws:iam::aws:policy/AmazonEKSVPCResourceController"
 # ==========================================
 
 resource "aws_kms_key" "eks" {
-description             = "EKS secrets encryption key"
-deletion_window_in_days = 7
+  description             = "EKS secrets encryption key"
+  deletion_window_in_days = 7
 
-enable_key_rotation = true
+  enable_key_rotation = true
 
-tags = merge(
-var.common_tags,
-{
-Name = "${var.cluster_name}-kms-key"
-}
-)
+  tags = merge(
+    var.common_tags,
+    {
+      Name = "${var.cluster_name}-kms-key"
+    }
+  )
 }
 
 # ==========================================
@@ -77,15 +75,15 @@ Name = "${var.cluster_name}-kms-key"
 # ==========================================
 
 resource "aws_cloudwatch_log_group" "eks" {
-name              = "/aws/eks/${var.cluster_name}/cluster"
-retention_in_days = 30
+  name              = "/aws/eks/${var.cluster_name}/cluster"
+  retention_in_days = 30
 
-tags = merge(
-var.common_tags,
-{
-Name = "${var.cluster_name}-logs"
-}
-)
+  tags = merge(
+    var.common_tags,
+    {
+      Name = "${var.cluster_name}-logs"
+    }
+  )
 }
 
 # ==========================================
@@ -95,54 +93,50 @@ Name = "${var.cluster_name}-logs"
 # ==========================================
 
 resource "aws_eks_cluster" "this" {
-name     = var.cluster_name
-version  = var.kubernetes_version
+  name    = var.cluster_name
+  version = var.kubernetes_version
 
-role_arn = aws_iam_role.eks_cluster_role.arn
+  role_arn = aws_iam_role.eks_cluster_role.arn
 
-enabled_cluster_log_types = [
-"api",
-"audit",
-"authenticator",
-"controllerManager",
-"scheduler"
-]
+  enabled_cluster_log_types = [
+    "api",
+    "audit",
+    "authenticator",
+    "controllerManager",
+    "scheduler"
+  ]
 
-vpc_config {
-subnet_ids              = var.private_subnet_ids
+  vpc_config {
+    subnet_ids = var.private_subnet_ids
 
-```
-endpoint_private_access = true
-endpoint_public_access  = true
+    endpoint_private_access = true
+    endpoint_public_access  = true
 
-security_group_ids = [
-  var.cluster_security_group_id
-]
-```
+    security_group_ids = [
+      var.cluster_security_group_id
+    ]
 
-}
+  }
 
-encryption_config {
-provider {
-key_arn = aws_kms_key.eks.arn
-}
+  encryption_config {
+    provider {
+      key_arn = aws_kms_key.eks.arn
+    }
 
-```
-resources = ["secrets"]
-```
+    resources = ["secrets"]
 
-}
+  }
 
-depends_on = [
-aws_iam_role_policy_attachment.eks_cluster_policy,
-aws_iam_role_policy_attachment.eks_vpc_resource_controller,
-aws_cloudwatch_log_group.eks
-]
+  depends_on = [
+    aws_iam_role_policy_attachment.eks_cluster_policy,
+    aws_iam_role_policy_attachment.eks_vpc_resource_controller,
+    aws_cloudwatch_log_group.eks
+  ]
 
-tags = merge(
-var.common_tags,
-{
-Name = var.cluster_name
-}
-)
+  tags = merge(
+    var.common_tags,
+    {
+      Name = var.cluster_name
+    }
+  )
 }

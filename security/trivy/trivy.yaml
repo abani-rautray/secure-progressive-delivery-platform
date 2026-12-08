@@ -1,21 +1,14 @@
 severity:
-
-* HIGH
-* CRITICAL
-
+  - HIGH
+  - CRITICAL
 ignore-unfixed: true
-
 format: table
-
 exit-code: 1
-
 scanners:
-
-* vuln
-* misconfig
-* secret
-
+  - vuln
+  - misconfig
+  - secret
 scan:
-skip-dirs:
-- .git
-- node_modules
+  skip-dirs:
+    - .git
+    - node_modules

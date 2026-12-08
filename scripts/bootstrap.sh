@@ -34,7 +34,8 @@ kubectl apply -f kubernetes/base/namespace.yaml
 
 echo "[INFO] Applying Base Resources"
 
-kubectl apply -f kubernetes/base/
+kubectl apply -f kubernetes/base/configmap.yaml
+kubectl apply -f kubernetes/base/serviceaccount.yaml
 
 # ==========================================
 # Apply Services

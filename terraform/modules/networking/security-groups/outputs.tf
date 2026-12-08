@@ -5,7 +5,7 @@
 # ==========================================
 
 output "eks_cluster_security_group_id" {
-value = aws_security_group.eks_cluster.id
+  value = aws_security_group.eks_cluster.id
 }
 
 # ==========================================
@@ -15,7 +15,7 @@ value = aws_security_group.eks_cluster.id
 # ==========================================
 
 output "worker_nodes_security_group_id" {
-value = aws_security_group.worker_nodes.id
+  value = aws_security_group.worker_nodes.id
 }
 
 # ==========================================
@@ -25,5 +25,5 @@ value = aws_security_group.worker_nodes.id
 # ==========================================
 
 output "alb_security_group_id" {
-value = aws_security_group.alb.id
+  value = aws_security_group.alb.id
 }

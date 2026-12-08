@@ -5,24 +5,24 @@
 # ==========================================
 
 resource "aws_ecr_repository" "frontend" {
-name = "${var.project_name}/frontend"
+  name = "${var.project_name}/frontend"
 
-image_tag_mutability = "IMMUTABLE"
+  image_tag_mutability = "IMMUTABLE"
 
-image_scanning_configuration {
-scan_on_push = true
-}
+  image_scanning_configuration {
+    scan_on_push = true
+  }
 
-encryption_configuration {
-encryption_type = "AES256"
-}
+  encryption_configuration {
+    encryption_type = "AES256"
+  }
 
-tags = merge(
-var.common_tags,
-{
-Name = "${var.project_name}-frontend-ecr"
-}
-)
+  tags = merge(
+    var.common_tags,
+    {
+      Name = "${var.project_name}-frontend-ecr"
+    }
+  )
 }
 
 # ==========================================
@@ -32,24 +32,24 @@ Name = "${var.project_name}-frontend-ecr"
 # ==========================================
 
 resource "aws_ecr_repository" "backend" {
-name = "${var.project_name}/backend"
+  name = "${var.project_name}/backend"
 
-image_tag_mutability = "IMMUTABLE"
+  image_tag_mutability = "IMMUTABLE"
 
-image_scanning_configuration {
-scan_on_push = true
-}
+  image_scanning_configuration {
+    scan_on_push = true
+  }
 
-encryption_configuration {
-encryption_type = "AES256"
-}
+  encryption_configuration {
+    encryption_type = "AES256"
+  }
 
-tags = merge(
-var.common_tags,
-{
-Name = "${var.project_name}-backend-ecr"
-}
-)
+  tags = merge(
+    var.common_tags,
+    {
+      Name = "${var.project_name}-backend-ecr"
+    }
+  )
 }
 
 # ==========================================
@@ -59,24 +59,24 @@ Name = "${var.project_name}-backend-ecr"
 # ==========================================
 
 resource "aws_ecr_repository" "canary" {
-name = "${var.project_name}/canary"
+  name = "${var.project_name}/canary"
 
-image_tag_mutability = "IMMUTABLE"
+  image_tag_mutability = "IMMUTABLE"
 
-image_scanning_configuration {
-scan_on_push = true
-}
+  image_scanning_configuration {
+    scan_on_push = true
+  }
 
-encryption_configuration {
-encryption_type = "AES256"
-}
+  encryption_configuration {
+    encryption_type = "AES256"
+  }
 
-tags = merge(
-var.common_tags,
-{
-Name = "${var.project_name}-canary-ecr"
-}
-)
+  tags = merge(
+    var.common_tags,
+    {
+      Name = "${var.project_name}-canary-ecr"
+    }
+  )
 }
 
 # ==========================================
@@ -86,82 +86,76 @@ Name = "${var.project_name}-canary-ecr"
 # ==========================================
 
 resource "aws_ecr_lifecycle_policy" "frontend" {
-repository = aws_ecr_repository.frontend.name
+  repository = aws_ecr_repository.frontend.name
 
-policy = jsonencode({
-rules = [
-{
-rulePriority = 1
+  policy = jsonencode({
+    rules = [
+      {
+        rulePriority = 1
 
-```
-    description = "Keep last 20 images"
+        description = "Keep last 20 images"
 
-    selection = {
-      tagStatus     = "any"
-      countType     = "imageCountMoreThan"
-      countNumber   = 20
-    }
+        selection = {
+          tagStatus   = "any"
+          countType   = "imageCountMoreThan"
+          countNumber = 20
+        }
 
-    action = {
-      type = "expire"
-    }
-  }
-]
-```
+        action = {
+          type = "expire"
+        }
+      }
+    ]
 
-})
+  })
 }
 
 resource "aws_ecr_lifecycle_policy" "backend" {
-repository = aws_ecr_repository.backend.name
+  repository = aws_ecr_repository.backend.name
 
-policy = jsonencode({
-rules = [
-{
-rulePriority = 1
+  policy = jsonencode({
+    rules = [
+      {
+        rulePriority = 1
 
-```
-    description = "Keep last 20 images"
+        description = "Keep last 20 images"
 
-    selection = {
-      tagStatus     = "any"
-      countType     = "imageCountMoreThan"
-      countNumber   = 20
-    }
+        selection = {
+          tagStatus   = "any"
+          countType   = "imageCountMoreThan"
+          countNumber = 20
+        }
 
-    action = {
-      type = "expire"
-    }
-  }
-]
-```
+        action = {
+          type = "expire"
+        }
+      }
+    ]
 
-})
+  })
 }
 
 resource "aws_ecr_lifecycle_policy" "canary" {
-repository = aws_ecr_repository.canary.name
+  repository = aws_ecr_repository.canary.name
 
-policy = jsonencode({
-rules = [
-{
-rulePriority = 1
+  policy = jsonencode({
+    rules = [
+      {
+        rulePriority = 1
 
-```
-    description = "Keep last 20 images"
+        description = "Keep last 20 images"
 
-    selection = {
-      tagStatus     = "any"
-      countType     = "imageCountMoreThan"
-      countNumber   = 20
-    }
+        selection = {
+          tagStatus   = "any"
+          countType   = "imageCountMoreThan"
+          countNumber = 20
+        }
 
-    action = {
-      type = "expire"
-    }
-  }
-]
-```
+        action = {
+          type = "expire"
+        }
+      }
+    ]
 
-})
+  })
 }

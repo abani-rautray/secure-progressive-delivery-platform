@@ -5,7 +5,7 @@
 # ==========================================
 
 output "karpenter_policy_arn" {
-value = aws_iam_policy.karpenter.arn
+  value = aws_iam_policy.karpenter.arn
 }
 
 # ==========================================
@@ -15,7 +15,7 @@ value = aws_iam_policy.karpenter.arn
 # ==========================================
 
 output "albc_policy_arn" {
-value = aws_iam_policy.albc.arn
+  value = aws_iam_policy.albc.arn
 }
 
 # ==========================================
@@ -25,7 +25,7 @@ value = aws_iam_policy.albc.arn
 # ==========================================
 
 output "fluentbit_policy_arn" {
-value = aws_iam_policy.fluentbit.arn
+  value = aws_iam_policy.fluentbit.arn
 }
 
 # ==========================================
@@ -35,5 +35,5 @@ value = aws_iam_policy.fluentbit.arn
 # ==========================================
 
 output "ecr_readonly_policy_arn" {
-value = aws_iam_policy.ecr_readonly.arn
+  value = aws_iam_policy.ecr_readonly.arn
 }

@@ -5,22 +5,20 @@
 # ==========================================
 
 data "aws_iam_policy_document" "readonly_assume_role" {
-statement {
-effect = "Allow"
+  statement {
+    effect = "Allow"
 
-```
-actions = [
-  "sts:AssumeRole"
-]
+    actions = [
+      "sts:AssumeRole"
+    ]
 
-principals {
-  type = "AWS"
+    principals {
+      type = "AWS"
 
-  identifiers = var.trusted_role_arns
-}
-```
+      identifiers = var.trusted_role_arns
+    }
 
-}
+  }
 }
 
 # ==========================================
@@ -30,16 +28,16 @@ principals {
 # ==========================================
 
 resource "aws_iam_role" "readonly_audit" {
-name = "${var.project_name}-${var.environment}-readonly-audit-role"
+  name = "${var.project_name}-${var.environment}-readonly-audit-role"
 
-assume_role_policy = data.aws_iam_policy_document.readonly_assume_role.json
+  assume_role_policy = data.aws_iam_policy_document.readonly_assume_role.json
 
-tags = merge(
-var.common_tags,
-{
-Name = "${var.project_name}-readonly-audit-role"
-}
-)
+  tags = merge(
+    var.common_tags,
+    {
+      Name = "${var.project_name}-readonly-audit-role"
+    }
+  )
 }
 
 # ==========================================
@@ -49,8 +47,8 @@ Name = "${var.project_name}-readonly-audit-role"
 # ==========================================
 
 resource "aws_iam_role_policy_attachment" "readonly_access" {
-role       = aws_iam_role.readonly_audit.name
-policy_arn = "arn:aws:iam::aws:policy/ReadOnlyAccess"
+  role       = aws_iam_role.readonly_audit.name
+  policy_arn = "arn:aws:iam::aws:policy/ReadOnlyAccess"
 }
 
 # ==========================================
@@ -60,6 +58,6 @@ policy_arn = "arn:aws:iam::aws:policy/ReadOnlyAccess"
 # ==========================================
 
 resource "aws_iam_role_policy_attachment" "security_audit" {
-role       = aws_iam_role.readonly_audit.name
-policy_arn = "arn:aws:iam::aws:policy/SecurityAudit"
+  role       = aws_iam_role.readonly_audit.name
+  policy_arn = "arn:aws:iam::aws:policy/SecurityAudit"
 }

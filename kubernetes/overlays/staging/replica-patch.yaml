@@ -1,16 +1,15 @@
-apiVersion: apps/v1
-kind: Deployment
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
 metadata:
-name: frontend
-
+  name: frontend-rollout
+  namespace: production
 spec:
-replicas: 2
------------
-
-apiVersion: apps/v1
-kind: Deployment
+  replicas: 2
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
 metadata:
-name: backend
-
+  name: backend-rollout
+  namespace: production
 spec:
-replicas: 2
+  replicas: 2

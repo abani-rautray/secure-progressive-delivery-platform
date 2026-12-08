@@ -5,11 +5,11 @@
 # ==========================================
 
 variable "project_name" {
-type = string
+  type = string
 }
 
 variable "environment" {
-type = string
+  type = string
 }
 
 # ==========================================
@@ -19,9 +19,9 @@ type = string
 # ==========================================
 
 variable "trusted_role_arns" {
-description = "Roles allowed to assume Terraform role"
+  description = "Roles allowed to assume Terraform role"
 
-type = list(string)
+  type = list(string)
 }
 
 # ==========================================
@@ -31,7 +31,7 @@ type = list(string)
 # ==========================================
 
 variable "common_tags" {
-type = map(string)
+  type = map(string)
 
-default = {}
+  default = {}
 }

@@ -7,5 +7,5 @@ useDefault = true
 description = "Allow example secrets"
 
 paths = [
-'''kubernetes/base/secret.yaml'''
+'''kubernetes/base/secret.example.yaml'''
 ]

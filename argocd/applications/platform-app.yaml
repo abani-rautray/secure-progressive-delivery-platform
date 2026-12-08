@@ -1,26 +1,20 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-name: platform-app
-namespace: argocd
-
+  name: platform-app
+  namespace: argocd
 spec:
-project: secure-platform-project
-
-source:
-repoURL: https://github.com/abani-rautray/secure-progressive-delivery-platform.git
-
-```
-targetRevision: HEAD
-
-path: kubernetes
-```
-
-destination:
-server: https://kubernetes.default.svc
-namespace: production
-
-syncPolicy:
-automated:
-prune: true
-selfHeal: true
+  project: secure-platform-project
+  source:
+    repoURL: https://github.com/abani-rautray/secure-progressive-delivery-platform.git
+    targetRevision: HEAD
+    path: kubernetes/base
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: production
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

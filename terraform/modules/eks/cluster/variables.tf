@@ -5,11 +5,11 @@
 # ==========================================
 
 variable "cluster_name" {
-type = string
+  type = string
 }
 
 variable "kubernetes_version" {
-type = string
+  type = string
 }
 
 # ==========================================
@@ -19,15 +19,15 @@ type = string
 # ==========================================
 
 variable "vpc_id" {
-type = string
+  type = string
 }
 
 variable "private_subnet_ids" {
-type = list(string)
+  type = list(string)
 }
 
 variable "cluster_security_group_id" {
-type = string
+  type = string
 }
 
 # ==========================================
@@ -37,7 +37,7 @@ type = string
 # ==========================================
 
 variable "common_tags" {
-type = map(string)
+  type = map(string)
 
-default = {}
+  default = {}
 }

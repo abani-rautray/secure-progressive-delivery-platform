@@ -5,7 +5,7 @@
 # ==========================================
 
 variable "aws_region" {
-type = string
+  type = string
 }
 
 # ==========================================
@@ -15,7 +15,7 @@ type = string
 # ==========================================
 
 variable "loki_bucket_name" {
-type = string
+  type = string
 }
 
 # ==========================================
@@ -25,7 +25,7 @@ type = string
 # ==========================================
 
 variable "fluentbit_irsa_role_arn" {
-type = string
+  type = string
 }
 
 # ==========================================
@@ -35,7 +35,7 @@ type = string
 # ==========================================
 
 variable "common_tags" {
-type = map(string)
+  type = map(string)
 
-default = {}
+  default = {}
 }

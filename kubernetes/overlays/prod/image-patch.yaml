@@ -1,31 +1,23 @@
-apiVersion: apps/v1
-kind: Deployment
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
 metadata:
-name: frontend
-
+  name: frontend-rollout
+  namespace: production
 spec:
-template:
-spec:
-containers:
-- name: frontend
-
-```
-      image: prod-frontend-image:v1
-```
-
+  template:
+    spec:
+      containers:
+        - name: frontend
+          image: prod-frontend-image:v1
 ---
-
-apiVersion: apps/v1
-kind: Deployment
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
 metadata:
-name: backend
-
+  name: backend-rollout
+  namespace: production
 spec:
-template:
-spec:
-containers:
-- name: backend
-
-```
-      image: prod-backend-image:v1
-```
+  template:
+    spec:
+      containers:
+        - name: backend
+          image: prod-backend-image:v1

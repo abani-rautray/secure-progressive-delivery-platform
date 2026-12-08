@@ -5,16 +5,14 @@
 # ==========================================
 
 resource "kubernetes_namespace" "monitoring" {
-metadata {
-name = "monitoring"
+  metadata {
+    name = "monitoring"
 
-```
-labels = {
-  app = "monitoring"
-}
-```
+    labels = {
+      app = "monitoring"
+    }
 
-}
+  }
 }
 
 # ==========================================
@@ -23,95 +21,98 @@ labels = {
 
 # ==========================================
 
+resource "random_password" "grafana" {
+  length  = 24
+  special = false
+}
+
 resource "helm_release" "kube_prometheus_stack" {
-name = "kube-prometheus-stack"
+  name = "kube-prometheus-stack"
 
-repository = "https://prometheus-community.github.io/helm-charts"
+  repository = "https://prometheus-community.github.io/helm-charts"
 
-chart = "kube-prometheus-stack"
+  chart = "kube-prometheus-stack"
 
-namespace = kubernetes_namespace.monitoring.metadata[0].name
+  namespace = kubernetes_namespace.monitoring.metadata[0].name
 
-create_namespace = false
+  create_namespace = false
 
-timeout = 1200
+  timeout = 1200
 
-values = [
-yamlencode({
+  values = [
+    yamlencode({
 
-```
-  grafana = {
-    enabled = true
+      grafana = {
+        enabled = true
 
-    adminPassword = "admin123"
+        adminPassword = random_password.grafana.result
 
-    persistence = {
-      enabled = true
-      size    = "10Gi"
-    }
+        persistence = {
+          enabled = true
+          size    = "10Gi"
+        }
 
-    service = {
-      type = "ClusterIP"
-    }
-  }
+        service = {
+          type = "ClusterIP"
+        }
+      }
 
-  prometheus = {
-    enabled = true
+      prometheus = {
+        enabled = true
 
-    prometheusSpec = {
-      retention = "15d"
+        prometheusSpec = {
+          retention = "15d"
 
-      storageSpec = {
-        volumeClaimTemplate = {
-          spec = {
-            accessModes = ["ReadWriteOnce"]
+          storageSpec = {
+            volumeClaimTemplate = {
+              spec = {
+                accessModes = ["ReadWriteOnce"]
 
-            resources = {
-              requests = {
-                storage = "50Gi"
+                resources = {
+                  requests = {
+                    storage = "50Gi"
+                  }
+                }
+              }
+            }
+          }
+
+          serviceMonitorSelectorNilUsesHelmValues = false
+        }
+      }
+
+      alertmanager = {
+        enabled = true
+
+        alertmanagerSpec = {
+          storage = {
+            volumeClaimTemplate = {
+              spec = {
+                accessModes = ["ReadWriteOnce"]
+
+                resources = {
+                  requests = {
+                    storage = "10Gi"
+                  }
+                }
               }
             }
           }
         }
       }
 
-      serviceMonitorSelectorNilUsesHelmValues = false
-    }
-  }
-
-  alertmanager = {
-    enabled = true
-
-    alertmanagerSpec = {
-      storage = {
-        volumeClaimTemplate = {
-          spec = {
-            accessModes = ["ReadWriteOnce"]
-
-            resources = {
-              requests = {
-                storage = "10Gi"
-              }
-            }
-          }
-        }
+      kubeStateMetrics = {
+        enabled = true
       }
-    }
-  }
 
-  kubeStateMetrics = {
-    enabled = true
-  }
+      nodeExporter = {
+        enabled = true
+      }
 
-  nodeExporter = {
-    enabled = true
-  }
+      prometheusOperator = {
+        enabled = true
+      }
+    })
 
-  prometheusOperator = {
-    enabled = true
-  }
-})
-```
-
-]
+  ]
 }

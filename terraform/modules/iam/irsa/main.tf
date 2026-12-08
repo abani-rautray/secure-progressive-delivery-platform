@@ -5,7 +5,7 @@
 # ==========================================
 
 data "aws_iam_openid_connect_provider" "this" {
-arn = var.oidc_provider_arn
+  arn = var.oidc_provider_arn
 }
 
 # ==========================================
@@ -15,36 +15,34 @@ arn = var.oidc_provider_arn
 # ==========================================
 
 data "aws_iam_policy_document" "irsa_assume_role" {
-for_each = var.irsa_roles
+  for_each = var.irsa_roles
 
-statement {
-effect = "Allow"
+  statement {
+    effect = "Allow"
 
-```
-actions = [
-  "sts:AssumeRoleWithWebIdentity"
-]
+    actions = [
+      "sts:AssumeRoleWithWebIdentity"
+    ]
 
-principals {
-  type = "Federated"
+    principals {
+      type = "Federated"
 
-  identifiers = [
-    var.oidc_provider_arn
-  ]
-}
+      identifiers = [
+        var.oidc_provider_arn
+      ]
+    }
 
-condition {
-  test = "StringEquals"
+    condition {
+      test = "StringEquals"
 
-  variable = "${replace(data.aws_iam_openid_connect_provider.this.url, "https://", "")}:sub"
+      variable = "${replace(data.aws_iam_openid_connect_provider.this.url, "https://", "")}:sub"
 
-  values = [
-    "system:serviceaccount:${each.value.namespace}:${each.value.service_account}"
-  ]
-}
-```
+      values = [
+        "system:serviceaccount:${each.value.namespace}:${each.value.service_account}"
+      ]
+    }
 
-}
+  }
 }
 
 # ==========================================
@@ -54,18 +52,18 @@ condition {
 # ==========================================
 
 resource "aws_iam_role" "irsa" {
-for_each = var.irsa_roles
+  for_each = var.irsa_roles
 
-name = "${var.cluster_name}-${each.key}-irsa-role"
+  name = "${var.cluster_name}-${each.key}-irsa-role"
 
-assume_role_policy = data.aws_iam_policy_document.irsa_assume_role[each.key].json
+  assume_role_policy = data.aws_iam_policy_document.irsa_assume_role[each.key].json
 
-tags = merge(
-var.common_tags,
-{
-Name = "${var.cluster_name}-${each.key}-irsa-role"
-}
-)
+  tags = merge(
+    var.common_tags,
+    {
+      Name = "${var.cluster_name}-${each.key}-irsa-role"
+    }
+  )
 }
 
 # ==========================================
@@ -75,8 +73,8 @@ Name = "${var.cluster_name}-${each.key}-irsa-role"
 # ==========================================
 
 resource "aws_iam_role_policy_attachment" "irsa" {
-for_each = var.irsa_roles
+  for_each = var.irsa_roles
 
-role       = aws_iam_role.irsa[each.key].name
-policy_arn = each.value.policy_arn
+  role       = aws_iam_role.irsa[each.key].name
+  policy_arn = each.value.policy_arn
 }

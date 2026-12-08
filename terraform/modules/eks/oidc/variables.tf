@@ -5,8 +5,8 @@
 # ==========================================
 
 variable "cluster_name" {
-description = "EKS cluster name"
-type        = string
+  description = "EKS cluster name"
+  type        = string
 }
 
 # ==========================================
@@ -16,9 +16,9 @@ type        = string
 # ==========================================
 
 variable "common_tags" {
-description = "Common tags"
+  description = "Common tags"
 
-type = map(string)
+  type = map(string)
 
-default = {}
+  default = {}
 }

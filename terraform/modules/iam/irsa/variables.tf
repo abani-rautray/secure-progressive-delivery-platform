@@ -5,7 +5,7 @@
 # ==========================================
 
 variable "cluster_name" {
-type = string
+  type = string
 }
 
 # ==========================================
@@ -15,7 +15,7 @@ type = string
 # ==========================================
 
 variable "oidc_provider_arn" {
-type = string
+  type = string
 }
 
 # ==========================================
@@ -25,13 +25,13 @@ type = string
 # ==========================================
 
 variable "irsa_roles" {
-description = "IRSA role definitions"
+  description = "IRSA role definitions"
 
-type = map(object({
-namespace       = string
-service_account = string
-policy_arn      = string
-}))
+  type = map(object({
+    namespace       = string
+    service_account = string
+    policy_arn      = string
+  }))
 }
 
 # ==========================================
@@ -41,7 +41,7 @@ policy_arn      = string
 # ==========================================
 
 variable "common_tags" {
-type = map(string)
+  type = map(string)
 
-default = {}
+  default = {}
 }

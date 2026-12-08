@@ -5,7 +5,7 @@
 # ==========================================
 
 variable "cluster_name" {
-type = string
+  type = string
 }
 
 # ==========================================
@@ -15,7 +15,7 @@ type = string
 # ==========================================
 
 variable "private_subnet_ids" {
-type = list(string)
+  type = list(string)
 }
 
 # ==========================================
@@ -25,15 +25,15 @@ type = list(string)
 # ==========================================
 
 variable "desired_size" {
-type = number
+  type = number
 }
 
 variable "min_size" {
-type = number
+  type = number
 }
 
 variable "max_size" {
-type = number
+  type = number
 }
 
 # ==========================================
@@ -43,17 +43,17 @@ type = number
 # ==========================================
 
 variable "instance_types" {
-type = list(string)
+  type = list(string)
 }
 
 variable "capacity_type" {
-type    = string
-default = "ON_DEMAND"
+  type    = string
+  default = "ON_DEMAND"
 }
 
 variable "disk_size" {
-type    = number
-default = 50
+  type    = number
+  default = 50
 }
 
 # ==========================================
@@ -63,7 +63,7 @@ default = 50
 # ==========================================
 
 variable "common_tags" {
-type = map(string)
+  type = map(string)
 
-default = {}
+  default = {}
 }

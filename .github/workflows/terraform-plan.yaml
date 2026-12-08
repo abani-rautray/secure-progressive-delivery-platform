@@ -2,29 +2,36 @@ name: Terraform Plan
 
 on:
   pull_request:
-    paths: [ -terraform/** ]
+    paths:
+      - "terraform/**"
 
 jobs:
   terraform-plan:
     runs-on: ubuntu-latest
-
-
-defaults:
-  run:
-    working-directory: terraform/environments/dev
-
+    permissions:
+      id-token: write
+      contents: read
+    defaults:
+      run:
+        working-directory: terraform/environments/dev
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_GITHUB_ROLE_ARN }}
+          aws-region: ap-south-1
 
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v3
 
       - name: Terraform Init
-        run: terraform init
+        run: terraform init -input=false
 
       - name: Terraform Validate
         run: terraform validate
 
       - name: Terraform Plan
-        run: terraform plan
+        run: terraform plan -input=false -no-color

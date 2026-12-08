@@ -2,7 +2,7 @@ apiVersion: argoproj.io/v1alpha1
 kind: AnalysisTemplate
 metadata:
   name: latency-analysis
-  namespace: prod
+  namespace: production
 spec:
   metrics:
     - name: request-latency-p95
@@ -20,7 +20,6 @@ spec:
               sum(
                 rate(
                   http_request_duration_seconds_bucket{
-                    namespace="prod",
                     app="backend"
                   }[2m]
                 )

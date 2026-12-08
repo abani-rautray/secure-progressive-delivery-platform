@@ -5,11 +5,11 @@
 # ==========================================
 
 variable "project_name" {
-type = string
+  type = string
 }
 
 variable "environment" {
-type = string
+  type = string
 }
 
 # ==========================================
@@ -19,7 +19,7 @@ type = string
 # ==========================================
 
 variable "aws_region" {
-type = string
+  type = string
 }
 
 # ==========================================
@@ -29,19 +29,19 @@ type = string
 # ==========================================
 
 variable "vpc_id" {
-type = string
+  type = string
 }
 
 variable "vpc_cidr" {
-type = string
+  type = string
 }
 
 variable "private_subnet_ids" {
-type = list(string)
+  type = list(string)
 }
 
 variable "private_route_table_ids" {
-type = list(string)
+  type = list(string)
 }
 
 # ==========================================
@@ -51,7 +51,7 @@ type = list(string)
 # ==========================================
 
 variable "common_tags" {
-type = map(string)
+  type = map(string)
 
-default = {}
+  default = {}
 }

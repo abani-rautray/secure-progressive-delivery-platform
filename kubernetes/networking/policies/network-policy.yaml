@@ -1,88 +1,82 @@
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
-name: default-deny-all
-namespace: production
-
+  name: default-deny-all
+  namespace: production
 spec:
-podSelector: {}
-
-policyTypes:
-- Ingress
-- Egress
---------
-
-apiVersion: networking.k8s.io/v1
-kind: NetworkPolicy
-metadata:
-name: allow-frontend-to-backend
-namespace: production
-
-spec:
-podSelector:
-matchLabels:
-app: backend
-
-policyTypes:
-- Ingress
-
-ingress:
-- from:
-- podSelector:
-matchLabels:
-app: frontend
-
-```
-  ports:
-    - protocol: TCP
-      port: 8080
-```
-
+  podSelector: {}
+  policyTypes:
+    - Ingress
+    - Egress
 ---
-
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
-name: allow-dns
-namespace: production
-
+  name: allow-frontend-to-backend
+  namespace: production
 spec:
-podSelector: {}
-
-policyTypes:
-- Egress
-
-egress:
-- to:
-- namespaceSelector:
-matchLabels:
-kubernetes.io/metadata.name: kube-system
-
-```
-  ports:
-    - protocol: UDP
-      port: 53
-
-    - protocol: TCP
-      port: 53
-```
-
+  podSelector:
+    matchLabels:
+      app: backend
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app: frontend
+      ports:
+        - protocol: TCP
+          port: 8080
 ---
-
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
-name: allow-monitoring
-namespace: production
-
+  name: allow-dns
+  namespace: production
 spec:
-podSelector: {}
-
-policyTypes:
-- Ingress
-
-ingress:
-- from:
-- namespaceSelector:
-matchLabels:
-kubernetes.io/metadata.name: monitoring
+  podSelector: {}
+  policyTypes:
+    - Egress
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-monitoring
+  namespace: production
+spec:
+  podSelector: {}
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: monitoring
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-vpc-ingress
+  namespace: production
+spec:
+  podSelector: {}
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - ipBlock:
+            cidr: 10.0.0.0/16
+      ports:
+        - protocol: TCP
+          port: 8080

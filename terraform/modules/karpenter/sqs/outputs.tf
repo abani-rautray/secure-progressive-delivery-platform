@@ -5,15 +5,15 @@
 # ==========================================
 
 output "queue_name" {
-value = aws_sqs_queue.karpenter.name
+  value = aws_sqs_queue.karpenter.name
 }
 
 output "queue_url" {
-value = aws_sqs_queue.karpenter.url
+  value = aws_sqs_queue.karpenter.url
 }
 
 output "queue_arn" {
-value = aws_sqs_queue.karpenter.arn
+  value = aws_sqs_queue.karpenter.arn
 }
 
 # ==========================================
@@ -23,5 +23,5 @@ value = aws_sqs_queue.karpenter.arn
 # ==========================================
 
 output "dlq_arn" {
-value = aws_sqs_queue.karpenter_dlq.arn
+  value = aws_sqs_queue.karpenter_dlq.arn
 }

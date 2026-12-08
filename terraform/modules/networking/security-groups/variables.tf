@@ -1,27 +1,27 @@
 variable "project_name" {
-type = string
+  type = string
 }
 
 variable "environment" {
-type = string
+  type = string
 }
 
 variable "cluster_name" {
-type = string
+  type = string
 }
 
 variable "vpc_id" {
-type = string
+  type = string
 }
 
 variable "allowed_cidr_blocks" {
-type = list(string)
+  type = list(string)
 
-default = ["0.0.0.0/0"]
+  default = []
 }
 
 variable "common_tags" {
-type = map(string)
+  type = map(string)
 
-default = {}
+  default = {}
 }

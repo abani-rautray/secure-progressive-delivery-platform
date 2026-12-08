@@ -5,33 +5,31 @@
 # ==========================================
 
 resource "aws_iam_role" "karpenter_node" {
-name = "${var.cluster_name}-karpenter-node-role"
+  name = "${var.cluster_name}-karpenter-node-role"
 
-assume_role_policy = jsonencode({
-Version = "2012-10-17"
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
 
-```
-Statement = [
-  {
-    Effect = "Allow"
+    Statement = [
+      {
+        Effect = "Allow"
 
-    Principal = {
-      Service = "ec2.amazonaws.com"
+        Principal = {
+          Service = "ec2.amazonaws.com"
+        }
+
+        Action = "sts:AssumeRole"
+      }
+    ]
+
+  })
+
+  tags = merge(
+    var.common_tags,
+    {
+      Name = "${var.cluster_name}-karpenter-node-role"
     }
-
-    Action = "sts:AssumeRole"
-  }
-]
-```
-
-})
-
-tags = merge(
-var.common_tags,
-{
-Name = "${var.cluster_name}-karpenter-node-role"
-}
-)
+  )
 }
 
 # ==========================================
@@ -41,8 +39,8 @@ Name = "${var.cluster_name}-karpenter-node-role"
 # ==========================================
 
 resource "aws_iam_role_policy_attachment" "worker_node_policy" {
-role       = aws_iam_role.karpenter_node.name
-policy_arn = "arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy"
+  role       = aws_iam_role.karpenter_node.name
+  policy_arn = "arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy"
 }
 
 # ==========================================
@@ -52,8 +50,8 @@ policy_arn = "arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy"
 # ==========================================
 
 resource "aws_iam_role_policy_attachment" "cni_policy" {
-role       = aws_iam_role.karpenter_node.name
-policy_arn = "arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy"
+  role       = aws_iam_role.karpenter_node.name
+  policy_arn = "arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy"
 }
 
 # ==========================================
@@ -63,8 +61,8 @@ policy_arn = "arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy"
 # ==========================================
 
 resource "aws_iam_role_policy_attachment" "ecr_readonly" {
-role       = aws_iam_role.karpenter_node.name
-policy_arn = "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly"
+  role       = aws_iam_role.karpenter_node.name
+  policy_arn = "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly"
 }
 
 # ==========================================
@@ -74,8 +72,8 @@ policy_arn = "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly"
 # ==========================================
 
 resource "aws_iam_role_policy_attachment" "ssm_core" {
-role       = aws_iam_role.karpenter_node.name
-policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
+  role       = aws_iam_role.karpenter_node.name
+  policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
 }
 
 # ==========================================
@@ -85,9 +83,9 @@ policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
 # ==========================================
 
 resource "aws_iam_instance_profile" "karpenter_node" {
-name = "${var.cluster_name}-karpenter-instance-profile"
+  name = "${var.cluster_name}-karpenter-instance-profile"
 
-role = aws_iam_role.karpenter_node.name
+  role = aws_iam_role.karpenter_node.name
 
-tags = var.common_tags
+  tags = var.common_tags
 }

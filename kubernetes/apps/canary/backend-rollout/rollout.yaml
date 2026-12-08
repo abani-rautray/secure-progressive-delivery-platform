@@ -25,7 +25,7 @@ spec:
 
       trafficRouting:
         alb:
-          ingress: backend-ingress
+          ingress: shared-alb-ingress
           servicePort: 80
 
       steps:
@@ -77,9 +77,19 @@ spec:
       labels:
         app: backend
         version: canary
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8080"
+        prometheus.io/path: "/metrics"
 
     spec:
       serviceAccountName: app-service-account
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
 
       containers:
         - name: backend
@@ -88,8 +98,22 @@ spec:
 
           imagePullPolicy: Always
 
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+
           ports:
             - containerPort: 8080
+
+          env:
+            - name: APP_NAME
+              value: backend
+            - name: POD_NAMESPACE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.namespace
 
           envFrom:
             - configMapRef:
@@ -97,6 +121,7 @@ spec:
 
             - secretRef:
                 name: platform-secret
+                optional: true
 
           resources:
             requests:

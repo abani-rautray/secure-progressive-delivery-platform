@@ -1,37 +1,23 @@
 # ==========================================
 
-# Kubernetes Namespace
-
-# ==========================================
-
-resource "kubernetes_namespace" "albc" {
-metadata {
-name = "kube-system"
-}
-}
-
-# ==========================================
-
 # ALBC Service Account
 
 # ==========================================
 
 resource "kubernetes_service_account" "albc" {
-metadata {
-name      = "aws-load-balancer-controller"
-namespace = "kube-system"
+  metadata {
+    name      = "aws-load-balancer-controller"
+    namespace = "kube-system"
 
-```
-annotations = {
-  "eks.amazonaws.com/role-arn" = var.albc_irsa_role_arn
-}
+    annotations = {
+      "eks.amazonaws.com/role-arn" = var.albc_irsa_role_arn
+    }
 
-labels = {
-  app = "aws-load-balancer-controller"
-}
-```
+    labels = {
+      app = "aws-load-balancer-controller"
+    }
 
-}
+  }
 }
 
 # ==========================================
@@ -41,39 +27,37 @@ labels = {
 # ==========================================
 
 resource "helm_release" "albc" {
-name       = "aws-load-balancer-controller"
-repository = "https://aws.github.io/eks-charts"
-chart      = "aws-load-balancer-controller"
+  name       = "aws-load-balancer-controller"
+  repository = "https://aws.github.io/eks-charts"
+  chart      = "aws-load-balancer-controller"
 
-namespace = "kube-system"
+  namespace = "kube-system"
 
-create_namespace = false
+  create_namespace = false
 
-values = [
-yamlencode({
-clusterName = var.cluster_name
+  values = [
+    yamlencode({
+      clusterName = var.cluster_name
 
-```
-  region = var.aws_region
+      region = var.aws_region
 
-  vpcId = var.vpc_id
+      vpcId = var.vpc_id
 
-  serviceAccount = {
-    create = false
-    name   = kubernetes_service_account.albc.metadata[0].name
-  }
+      serviceAccount = {
+        create = false
+        name   = kubernetes_service_account.albc.metadata[0].name
+      }
 
-  enableShield = false
-  enableWaf    = false
-  enableWafv2  = false
+      enableShield = false
+      enableWaf    = false
+      enableWafv2  = false
 
-  replicaCount = 2
-})
-```
+      replicaCount = 2
+    })
 
-]
+  ]
 
-depends_on = [
-kubernetes_service_account.albc
-]
+  depends_on = [
+    kubernetes_service_account.albc
+  ]
 }

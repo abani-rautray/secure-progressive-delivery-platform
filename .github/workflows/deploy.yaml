@@ -6,23 +6,28 @@ on:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-
-
+    permissions:
+      id-token: write
+      contents: read
     steps:
-    - name: Checkout
-      uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
 
-    - name: Install ArgoCD CLI
-      run: |
-        curl -sSL -o argocd \
-        https://github.com/argoproj/argo-cd/releases/latest/download/argocd-linux-amd64
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_GITHUB_ROLE_ARN }}
+          aws-region: ap-south-1
 
-        chmod +x argocd
+      - name: Configure kubectl
+        run: |
+          aws eks update-kubeconfig \
+            --name secure-platform-eks \
+            --region ap-south-1
 
-        sudo mv argocd /usr/local/bin/
-
-    - name: Trigger ArgoCD Sync
-      run: |
-       argocd app sync frontend-app
-
-        argocd app sync backend-app
+      - name: Apply GitOps Applications
+        run: |
+          kubectl apply -f argocd/projects/platform-project.yaml
+          kubectl apply -f argocd/appsets/environments-appset.yaml
+          kubectl apply -f argocd/applications/platform-app.yaml
+          kubectl apply -f argocd/applications/observability-app.yaml
